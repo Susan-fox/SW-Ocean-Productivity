@@ -623,7 +623,7 @@ function createModels() {
       Targets: log1p(GPP) and log1p(CR).
       Random 80/20 train-test split, seed 42.
       Dataset: 3,173 observations after duplicate removal.
-      These results are preliminary.
+      This archived random-row baseline is presented for historical comparison; see the Satellite Models section for later experiments.
     </div>
 
     <div class="validation-section">
@@ -675,9 +675,7 @@ function createModels() {
         generalization is weak and unstable.
         This suggests that random row splitting may
         overestimate performance on unseen years.
-        Additional environmental predictors, including
-        satellite chlorophyll-a and sea surface temperature,
-        are planned for future experiments.
+        Later experiments add satellite chlorophyll-a and sea surface temperature; see the Satellite Models and Robustness sections below.
       </div>
 
       <p class="validation-caption">
