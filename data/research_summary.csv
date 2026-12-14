@@ -1,0 +1,33 @@
+satellite_group,evaluation_protocol,target,feature_set,mean_test_r2,dataset_observations,notes
+All satellites,Step 4.4 | Full matching,GPP,Baseline,0.214,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,GPP,+ SST,0.205,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,GPP,+ Chl-a,0.469,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,GPP,+ SST + Chl-a,0.469,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,CR,Baseline,-0.043,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,CR,+ SST,-0.017,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,CR,+ Chl-a,0.282,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,Step 4.4 | Full matching,CR,+ SST + Chl-a,0.279,2162,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,GPP,Baseline,0.185,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,GPP,+ SST,0.172,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,GPP,+ Chl-a,0.275,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,GPP,+ SST + Chl-a,0.313,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,CR,Baseline,-0.033,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,CR,+ SST,-0.09,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,CR,+ Chl-a,0.171,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,Step 4.4 | Full matching,CR,+ SST + Chl-a,0.096,1430,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",GPP,Baseline,0.236,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",GPP,+ SST,0.198,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",GPP,+ Chl-a,0.43,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",GPP,+ SST + Chl-a,0.436,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",CR,Baseline,-0.005,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",CR,+ SST,-0.015,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",CR,+ Chl-a,0.242,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+All satellites,"Step 4.12 | Same-period training, common test",CR,+ SST + Chl-a,0.266,1775,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",GPP,Baseline,0.159,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",GPP,+ SST,0.137,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",GPP,+ Chl-a,0.292,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",GPP,+ SST + Chl-a,0.337,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",CR,Baseline,-0.01,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",CR,+ SST,-0.126,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",CR,+ Chl-a,0.137,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
+MODIS only,"Step 4.12 | Same-period training, common test",CR,+ SST + Chl-a,0.106,1176,Mean R2 over 10 repeated held-out-year splits; log1p target
