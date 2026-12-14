@@ -1,147 +1,117 @@
+<!DOCTYPE html>
 
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Ocean Productivity Explorer | Signature Work</title>
-
-  <meta
-    name="description"
-    content="An interactive research dashboard exploring marine primary production and community respiration."
-  >
-
-  <!-- Main stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- D3.js v7 -->
-  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-
-  <!-- TopoJSON for world map boundaries -->
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ocean Productivity Explorer | Signature Work</title>
+<meta content="An interactive research dashboard exploring marine primary production and community respiration." name="description"/>
+<!-- Main stylesheet -->
+<link href="css/style.css" rel="stylesheet"/>
+<!-- D3.js v7 -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<!-- TopoJSON for world map boundaries -->
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 </head>
-
 <body>
+<!-- Header -->
+<header><div class="hero-kicker">SIGNATURE WORK · MARINE DATA SCIENCE</div><h1>Ocean Productivity Explorer</h1><p class="hero-lead">Understanding marine gross primary production, community respiration, and metabolic balance through field observations and satellite-informed models.</p><p class="hero-sub">Research dashboard · Data exploration · Temporal &amp; spatial validation</p><div class="hero-stats"><div><strong>3,173</strong><span>curated observations</span></div><div><strong>2,162</strong><span>SST + Chl-a matched</span></div><div><strong>19</strong><span>matched sampling years</span></div><div><strong>3</strong><span>research tracks</span></div></div></header>
+<!-- Navigation -->
+<nav><a href="#overview">Overview</a><a href="#map">Ocean Map</a><a href="#explorer">Data Explorer</a><a href="#models">Baseline</a><a href="#regression">Satellite Models</a><a href="#classification">NCP</a><a href="#robustness">Robustness</a><a href="#limitations">Limitations</a></nav>
+<!-- Main Content -->
+<main>
+<!-- Overview -->
+<section id="overview">
+<div class="eyebrow">01 / RESEARCH OVERVIEW</div><h2>From field observations to ocean-scale questions</h2>
+<p class="section-intro">How much can geographic sampling information explain marine productivity—and how much additional predictive information comes from satellite chlorophyll-a and sea surface temperature?</p>
+<div class="insight-strip"><div><b>GPP</b><span>Gross primary production: organic matter produced by photosynthesis.</span></div><div><b>CR</b><span>Community respiration: metabolic consumption of organic matter.</span></div><div><b>NCP</b><span>Net community production: an indicator of net metabolic balance.</span></div></div>
+<p>We combine a curated light–dark bottle observation dataset with remotely sensed environmental variables. Our analysis has three complementary tracks: regression for GPP and CR, binary classification of NCP state, and robustness checks designed to test generalization beyond familiar sampling conditions.</p>
+<div class="metric-grid"><div class="metric-card"><span>Source observations</span><strong>3,188</strong><small>Original workbook</small></div><div class="metric-card"><span>Curated observations</span><strong>3,173</strong><small>Used by the dashboard; 15 exclusions require provenance review</small></div><div class="metric-card"><span>SST matched</span><strong>3,081</strong><small>NOAA OISST</small></div><div class="metric-card"><span>Chl-a matched</span><strong>2,169</strong><small>SeaWiFS / MODIS-Aqua</small></div></div>
+<p class="note">Important: the curated dataset is not treated as a verified “duplicate-free” version of the source. The reason for 15 excluded original records has not been established.</p>
+</section>
+<!-- Interactive Ocean Map -->
+<section id="map"><div class="eyebrow">02 / INTERACTIVE ATLAS</div>
+<h2>Geographic observations</h2>
+<p>Explore observation locations, metabolic variables, sampling year, and depth. Points can overlap because multiple measurements may share a station.</p>
+<div id="ocean-map">
+<p>Loading ocean observations...</p>
+</div>
+</section>
+<!-- Data Explorer -->
+<section id="explorer"><div class="eyebrow">03 / INTERACTIVE EXPLORATION</div>
+<h2>Explore distributions</h2>
+<p>Compare the empirical distributions of GPP, CR and NCP. Log1p transformations are available for nonnegative GPP and CR; signed NCP remains on the original scale.</p>
+<div id="data-explorer">
+<p>Interactive distribution charts coming soon.</p>
+</div>
+</section>
+<!-- Model Results -->
+<section id="models"><div class="eyebrow">04 / EARLY BASELINE</div>
+<h2>Original baseline and year-based validation</h2>
+<p>The original Random Forest baseline uses latitude, longitude, depth, year and month to predict log1p(GPP) and log1p(CR). The interactive diagnostics below reproduce the earlier random 80/20 row-split experiment.</p>
+<p>Random row splitting gave high held-out-row scores, but tests withholding entire years yielded substantially weaker performance. These baseline figures use a different dataset, predictors and validation design from the satellite comparisons below; do not compare their R² values as if they came from the same test set.</p>
+<div id="model-results">
+<p>Model comparison charts coming soon.</p>
+</div>
+<p class="note">Archived baseline: random row-split GPP R² = 0.771 and CR R² = 0.629. Treat these as historical benchmarks, not expected accuracy on unseen years. The embedded temporal-validation panel uses its original notebook’s splits.</p></section>
+<section id="regression">
+<div class="eyebrow">05 / MAIN REGRESSION FINDINGS</div>
+<h2>Environmental predictors change the picture</h2>
+<p class="section-intro">Chlorophyll-a adds substantial predictive information to GPP and CR models under repeated held-out-year validation. SST alone shows little consistent incremental benefit.</p>
+<div class="tag-row"><span>Random Forest</span><span>10 repeated year-held-out splits</span><span>Targets: log1p(GPP), log1p(CR)</span><span>Same rows within feature comparisons</span></div>
+<h3>All-satellite matched subset · 2,162 observations</h3>
+<p>Mean test R² from the Step 4.4 repeated-year experiment, using latitude, longitude, depth and month as the baseline. Values are averages across splits, <em>not</em> a pooled prediction R².</p>
+<div class="result-panels">
+<div class="result-panel"><h4>Gross primary production · GPP</h4>
+<div class="result-item"><span>Baseline</span><div class="result-track"><i style="width:45.6%;background:#aeb7b8"></i></div><b>0.214</b></div>
+<div class="result-item"><span>+ SST</span><div class="result-track"><i style="width:43.7%;background:#90b7ab"></i></div><b>0.205</b></div>
+<div class="result-item"><span>+ Chl-a</span><div class="result-track"><i style="width:100%;background:#7e9ba9"></i></div><b>0.469</b></div>
+<div class="result-item"><span>+ SST + Chl-a</span><div class="result-track"><i style="width:100%;background:#bf8298"></i></div><b>0.469</b></div></div>
+<div class="result-panel"><h4>Community respiration · CR</h4>
+<div class="result-item"><span>Baseline</span><div class="result-track negative"><i style="width:15%;background:#aeb7b8"></i></div><b>−0.043</b></div>
+<div class="result-item"><span>+ SST</span><div class="result-track negative"><i style="width:6%;background:#90b7ab"></i></div><b>−0.017</b></div>
+<div class="result-item"><span>+ Chl-a</span><div class="result-track"><i style="width:100%;background:#7e9ba9"></i></div><b>0.282</b></div>
+<div class="result-item"><span>+ SST + Chl-a</span><div class="result-track"><i style="width:98.9%;background:#bf8298"></i></div><b>0.279</b></div></div>
+</div>
+<p class="note">Bar lengths are scaled within each target for visual comparison; numerical R² labels are authoritative. A negative R² indicates predictions worse than predicting the test-set mean on that split.</p>
+<h3>MODIS-Aqua-only comparison · 1,430 observations</h3>
+<div class="table-wrap"><table class="research-table"><thead><tr><th>Feature set</th><th>GPP mean R²</th><th>CR mean R²</th></tr></thead><tbody><tr><td>Baseline</td><td>0.185</td><td>−0.033</td></tr><tr><td>+ SST</td><td>0.172</td><td>−0.090</td></tr><tr class="emphasis"><td>+ Chl-a</td><td>0.275</td><td>0.171</td></tr><tr><td>+ SST + Chl-a</td><td>0.313</td><td>0.096</td></tr></tbody></table></div>
+<p>MODIS-only results are more variable. Combining SST and Chl-a gives the highest mean GPP R² here, but does not improve mean CR R² over Chl-a alone. Environmental predictors should not be interpreted as causal effects.</p>
+<p class="download-line"><a download="" href="data/research_summary.csv">Download research-results summary (CSV)</a></p>
+</section>
+<section id="classification">
+<div class="eyebrow">06 / METABOLIC-STATE CLASSIFICATION</div><h2>Predicting net community production state</h2>
+<p class="section-intro">We also examine whether geography, depth and seasonal timing can distinguish positive from negative net community production (NCP).</p>
+<p>Using the dataset's reported NCP field and excluding zero values gives 3,148 labeled observations (1,847 positive and 1,301 negative). The study compares logistic regression and Random Forest under held-out-year validation, with predictors latitude, longitude, depth and month.</p>
+<div class="metric-grid classification-stats"><div class="metric-card"><span>Logistic regression</span><strong>0.682</strong><small>Mean ROC-AUC · reported NCP</small></div><div class="metric-card"><span>Random Forest</span><strong>0.702</strong><small>Mean ROC-AUC · reported NCP</small></div><div class="metric-card"><span>Robust opposing signs</span><strong>30</strong><small>Reported NCP vs. GPP − CR, common nonzero records</small></div></div>
+<p>Original reported NCP differs from a direct GPP − CR calculation in some records. Repeating the label construction using recalculated NCP and a consistent-record subset produced broadly similar classification metrics. This supports <em>predictive-label sensitivity</em>, not a determination of which biological quantity is scientifically correct.</p>
+<p class="note">Repeated held-out-year splits may overlap; their averaged metrics are descriptive rather than independent confidence estimates. Do not infer strong out-of-region generalization from this classification experiment.</p>
+</section>
+<section id="robustness">
+<div class="eyebrow">07 / MODEL ROBUSTNESS</div><h2>Testing the limits of generalization</h2>
+<p>Year-held-out validation, spatially buffered evaluation, sensor restriction and alternative temporal filters test whether the chlorophyll finding persists beyond an easy random split. Different protocols address different sources of uncertainty and their R² values should not be conflated.</p>
+<div class="robust-grid"><article><span class="small-tag">Spatial transfer</span><h3>Buffered validation</h3><p>On the MODIS-only set, eight 10° spatial-block splits with 250 km buffers gave mean R² of <strong>0.350 for GPP</strong> and <strong>0.236 for CR</strong> with SST + Chl-a; baseline means were −0.029 and −0.121.</p></article>
+<article><span class="small-tag">Temporal sensitivity</span><h3>Within three days</h3><p>1,747 / 2,162 common matches (80.8%) meet the exploratory ≤3-day timestamp cutoff. Chl-a-only mean R² remained <strong>0.445 for GPP</strong> and <strong>0.226 for CR</strong>.</p></article>
+<article><span class="small-tag">Calendar provenance</span><h3>Nominal eight-day bins</h3><p>1,775 / 2,162 matched observations (82.1%) fall in the same nominal eight-day calendar bin as the satellite timestamp. Another 387 involve cross-bin timestamps; these are <em>not automatically invalid</em>.</p></article>
+<article><span class="small-tag">Fixed-test sensitivity</span><h3>Same-period training</h3><p>On identical same-period test observations, full versus same-period training gave GPP + Chl-a R² <strong>0.471 vs 0.430</strong>, and CR + Chl-a <strong>0.278 vs 0.242</strong>, respectively (all satellites).</p></article></div>
+<h3>Satellite matching audit</h3><div class="table-wrap"><table class="research-table"><thead><tr><th>Source</th><th>Observations</th><th>Same nominal bin</th><th>Not in same bin</th></tr></thead><tbody><tr><td>MODIS-Aqua</td><td>1,430</td><td>1,176</td><td>254</td></tr><tr><td>SeaWiFS</td><td>732</td><td>599</td><td>133</td></tr><tr class="emphasis"><td>Total</td><td>2,162</td><td>1,775</td><td>387</td></tr></tbody></table></div>
+<p>Timestamp gaps average approximately 2.2 days for both satellite sources. NOAA ERDDAP product identifiers were recovered from the original notebook; however, direct metadata requests were blocked by a proxy, and source-granule IDs and exact temporal coverage have not been verified for each observation.</p>
+</section>
+<section id="limitations">
+<div class="eyebrow">08 / INTERPRETATION &amp; NEXT STEPS</div><h2>What the evidence supports—and what it does not</h2>
+<div class="conclusion"><h3>Main finding</h3><p>Satellite-derived chlorophyll-a supplies useful additional predictive information for marine GPP and CR across several temporal and spatial validation setups. The incremental predictive value of SST is less consistent, especially for CR.</p></div>
+<h3>Limitations</h3>
+<ul class="limitations-list"><li><b>Sampling geography:</b> field observations are unevenly distributed across years and regions; 2016 is especially geographically distinct in prior diagnostics.</li><li><b>Satellite provenance:</b> nominal eight-day bin membership is an audit heuristic, not verified granule-level timing. Missing satellite products and compositing can alter the observational sample.</li><li><b>Evaluation design:</b> repeated held-out-year splits overlap and results vary with the chosen years, spatial blocks and target distributions.</li><li><b>Target definitions:</b> discrepancies between reported NCP and GPP − CR require source-level scientific reconciliation; the initial 15 record exclusions require provenance review.</li><li><b>Prediction is not mechanism:</b> feature importance and improved R² do not demonstrate causal effects of chlorophyll or temperature.</li></ul>
+<h3>Research directions</h3><p>Priorities include source-level reconciliation of NCP, verifying satellite composite coverage and quality flags, assessing prediction error by ocean region, and extending the analysis with nutrient and oxygen covariates where reliable coverage is available.</p>
+<p class="source-footnote"><b>Data products used in research code:</b> NOAA OISST v2.1 (<code>ncdcOisst21Agg_LonPM180</code>); SeaWiFS (<code>erdSW2018chla8day</code>); MODIS-Aqua (<code>erdMH1chla8day_R202SQ</code>). These are data-source identifiers, not proof of record-level product provenance.</p>
+</section>
 
-  <!-- Header -->
-  <header>
-    <h1>Ocean Productivity Explorer</h1>
-
-    <p>
-      Interactive Visualization of Marine Primary Production
-      and Community Respiration
-    </p>
-
-    <p>Signature Work Research Project</p>
-  </header>
-
-  <!-- Navigation -->
-  <nav>
-    <a href="#overview">Overview</a>
-    <a href="#map">Ocean Map</a>
-    <a href="#explorer">Data Explorer</a>
-    <a href="#models">Model Results</a>
-  </nav>
-
-  <!-- Main Content -->
-  <main>
-
-    <!-- Overview -->
-    <section id="overview">
-      <h2>Project Overview</h2>
-
-      <p>
-        This project investigates marine gross primary
-        production (GPP) and community respiration (CR)
-        using light-dark bottle observations.
-      </p>
-
-      <p>
-        The long-term goal is to integrate environmental
-        variables, including sea surface temperature (SST)
-        and chlorophyll-a, to improve predictive modeling
-        and better understand marine productivity patterns.
-      </p>
-
-      <h3>Current Dataset</h3>
-
-      <p><strong>Original observations:</strong> 3,188</p>
-
-      <p>
-        <strong>Observations after preliminary duplicate removal:</strong>
-        3,173
-      </p>
-
-      <p>
-        <strong>Primary outcomes:</strong>
-        Gross Primary Production (GPP) and
-        Community Respiration (CR)
-      </p>
-    </section>
-
-    <!-- Interactive Ocean Map -->
-    <section id="map">
-      <h2>Ocean Observation Map</h2>
-
-      <p>
-        Explore the geographic distribution of marine
-        observations. Use the controls to switch between
-        GPP, CR, and NCP, filter by sampling year and depth,
-        and hover over individual observations.
-      </p>
-
-      <div id="ocean-map">
-        <p>Loading ocean observations...</p>
-      </div>
-    </section>
-
-    <!-- Data Explorer -->
-    <section id="explorer">
-      <h2>Data Explorer</h2>
-
-      <p>
-        This section will visualize the distributions
-        of GPP, CR, and NCP, including comparisons
-        before and after log transformation.
-      </p>
-
-      <div id="data-explorer">
-        <p>Interactive distribution charts coming soon.</p>
-      </div>
-    </section>
-
-    <!-- Model Results -->
-    <section id="models">
-      <h2>Baseline Model Results</h2>
-
-      <p>
-        Random Forest regression models are used to
-        predict log-transformed GPP and CR using
-        latitude, longitude, depth, year, and month.
-      </p>
-
-      <p>
-        The initial models use an 80/20 train-test split.
-        Updated results will be reported after
-        validating the cleaned dataset.
-      </p>
-
-      <div id="model-results">
-        <p>Model comparison charts coming soon.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>Ocean Productivity Explorer | Signature Work</p>
-    <p>Interactive Marine Research Dashboard</p>
-  </footer>
-
-  <!-- Our interactive visualization code -->
-  <script src="js/main.js"></script>
-
+</main>
+<!-- Footer -->
+<footer><p><strong>Ocean Productivity Explorer</strong> · Signature Work Research Project</p><p>Exploratory evidence, transparently documented · Research update December 2026</p></footer>
+<!-- Our interactive visualization code -->
+<script src="js/main.js"></script>
 </body>
 </html>
